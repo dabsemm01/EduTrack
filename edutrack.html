@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduTrack – Course Material Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0F172A;
+      --surface:  #1E293B;
+      --card:     #1A2744;
+      --border:   #2D3F5E;
+      --teal:     #14B8A6;
+      --teal-dim: #0D9488;
+      --text:     #F1F5F9;
+      --muted:    #94A3B8;
+      --danger:   #F43F5E;
+      --sidebar-w: 220px;
+      --radius:   10px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width: var(--sidebar-w);
+      min-height: 100vh;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 28px 20px;
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 40px;
+    }
+    .logo-icon {
+      width: 36px; height: 36px;
+      background: var(--teal);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .logo-icon svg { width: 20px; height: 20px; }
+    .logo-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .logo-name span { color: var(--teal); }
+
+    nav { display: flex; flex-direction: column; gap: 6px; }
+    .nav-link {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius);
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: none; background: none; width: 100%; text-align: left;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-link:hover, .nav-link.active {
+      background: rgba(20,184,166,.12);
+      color: var(--teal);
+    }
+    .nav-link svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    .sidebar-footer {
+      margin-top: auto;
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ── MAIN ── */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── TOPBAR ── */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .page-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .page-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--teal);
+      color: #0F172A;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      font-size: 0.875rem;
+      padding: 9px 18px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s, transform 0.1s;
+      white-space: nowrap;
+    }
+    .btn-primary:hover { background: var(--teal-dim); transform: translateY(-1px); }
+    .btn-primary svg { width: 16px; height: 16px; }
+
+    /* ── CONTENT ── */
+    .content { padding: 32px; flex: 1; }
+
+    /* ── FILTER BAR ── */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .filter-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .filter-select {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      padding: 8px 32px 8px 12px;
+      border-radius: 8px;
+      appearance: none;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%2394A3B8' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+    }
+    .filter-select:focus { outline: 2px solid var(--teal); border-color: var(--teal); }
+
+    /* ── GRID ── */
+    .docs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    /* ── DOCUMENT CARD ── */
+    .doc-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--teal);
+      border-radius: var(--radius);
+      padding: 20px 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.15s, box-shadow 0.15s;
+      position: relative;
+      overflow: hidden;
+    }
+    .doc-card::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 80px; height: 80px;
+      background: radial-gradient(circle at top right, rgba(20,184,166,.08), transparent 70%);
+      pointer-events: none;
+    }
+    .doc-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.35); }
+
+    .doc-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .doc-icon {
+      width: 40px; height: 40px; flex-shrink: 0;
+      background: rgba(20,184,166,.15);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .doc-icon svg { width: 20px; height: 20px; color: var(--teal); }
+    .doc-badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      font-family: 'Space Grotesk', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: rgba(20,184,166,.15);
+      color: var(--teal);
+      padding: 3px 8px;
+      border-radius: 20px;
+    }
+
+    .doc-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .doc-meta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .doc-meta-item {
+      display: flex; align-items: center; gap: 4px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .doc-meta-item svg { width: 13px; height: 13px; }
+    .course-pill {
+      display: inline-flex; align-items: center;
+      background: rgba(99,102,241,.15);
+      color: #818CF8;
+      font-size: 0.72rem;
+      font-weight: 600;
+      font-family: 'Space Grotesk', sans-serif;
+      padding: 2px 8px;
+      border-radius: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .doc-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .btn-download {
+      flex: 1;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      background: rgba(20,184,166,.1);
+      color: var(--teal);
+      border: 1px solid rgba(20,184,166,.25);
+      border-radius: 7px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    .btn-download:hover { background: rgba(20,184,166,.2); }
+    .btn-download svg { width: 14px; height: 14px; }
+
+    .btn-delete {
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(244,63,94,.08);
+      color: #F87171;
+      border: 1px solid rgba(244,63,94,.2);
+      border-radius: 7px;
+      padding: 7px 10px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-delete:hover { background: rgba(244,63,94,.18); }
+    .btn-delete svg { width: 14px; height: 14px; }
+
+    /* ── EMPTY STATE ── */
+    .empty-state {
+      text-align: center;
+      padding: 80px 20px;
+      color: var(--muted);
+    }
+    .empty-state svg { width: 56px; height: 56px; margin: 0 auto 16px; opacity: 0.35; }
+    .empty-state h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    /* ── PANEL (Upload / View) ── */
+    .panel { display: none; }
+    .panel.active { display: flex; flex-direction: column; }
+
+    /* ── UPLOAD PAGE ── */
+    .upload-wrap {
+      max-width: 580px;
+      width: 100%;
+    }
+    .form-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+    }
+    .form-group { margin-bottom: 20px; }
+    .form-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 7px;
+    }
+    .form-label .req { color: var(--teal); margin-left: 3px; }
+    .form-input, .form-textarea {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      padding: 10px 14px;
+      border-radius: 8px;
+      transition: border-color 0.15s;
+    }
+    .form-input:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(20,184,166,.12);
+    }
+    .form-textarea { min-height: 90px; resize: vertical; }
+    .form-hint { font-size: 0.75rem; color: var(--muted); margin-top: 5px; }
+
+    .dropzone {
+      border: 2px dashed var(--border);
+      border-radius: 10px;
+      padding: 36px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      position: relative;
+    }
+    .dropzone:hover, .dropzone.over {
+      border-color: var(--teal);
+      background: rgba(20,184,166,.04);
+    }
+    .dropzone input[type="file"] {
+      position: absolute; inset: 0; opacity: 0; cursor: pointer;
+    }
+    .dropzone-icon {
+      width: 44px; height: 44px;
+      background: rgba(20,184,166,.12);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 12px;
+    }
+    .dropzone-icon svg { width: 22px; height: 22px; color: var(--teal); }
+    .dropzone-title { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.95rem; margin-bottom: 4px; }
+    .dropzone-sub { font-size: 0.8rem; color: var(--muted); margin-bottom: 12px; }
+    .file-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+    .file-chip {
+      font-size: 0.7rem;
+      font-weight: 600;
+      font-family: 'Space Grotesk', sans-serif;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      letter-spacing: 0.05em;
+    }
+    .selected-file {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--teal);
+      font-weight: 500;
+    }
+
+    .form-actions { display: flex; gap: 10px; margin-top: 8px; }
+    .btn-back {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 16px;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .btn-back:hover { color: var(--text); border-color: var(--muted); }
+    .btn-back svg { width: 16px; height: 16px; }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.65);
+      backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 999;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 28px 24px;
+      max-width: 400px;
+      width: 90%;
+      transform: scale(.96);
+      transition: transform 0.2s;
+    }
+    .modal-overlay.open .modal { transform: scale(1); }
+    .modal-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .modal-body { font-size: 0.875rem; color: var(--muted); line-height: 1.6; margin-bottom: 24px; }
+    .modal-body strong { color: var(--text); }
+    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+    .btn-cancel {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: color 0.15s;
+    }
+    .btn-cancel:hover { color: var(--text); }
+    .btn-confirm-delete {
+      background: var(--danger);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 18px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    .btn-confirm-delete:hover { opacity: .85; }
+
+    /* ── TOAST ── */
+    .toast-container {
+      position: fixed; bottom: 24px; right: 24px;
+      display: flex; flex-direction: column; gap: 8px;
+      z-index: 9999;
+    }
+    .toast {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--teal);
+      color: var(--text);
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      box-shadow: 0 4px 20px rgba(0,0,0,.4);
+      animation: slideIn 0.25s ease;
+    }
+    @keyframes slideIn {
+      from { transform: translateX(40px); opacity: 0; }
+      to   { transform: translateX(0); opacity: 1; }
+    }
+
+    /* ── SITE HEADER BANNER ── */
+    .site-header {
+      background: linear-gradient(100deg, #0D1F3C 0%, #112240 60%, #0F2A3F 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 32px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .site-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .site-logo-icon {
+      width: 44px; height: 44px;
+      background: var(--teal);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 16px rgba(20,184,166,.45);
+      flex-shrink: 0;
+    }
+    .site-logo-icon svg { width: 24px; height: 24px; }
+    .site-logo-text {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+    .site-logo-text span { color: var(--teal); }
+    .site-tagline {
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding-left: 20px;
+      border-left: 1px solid var(--border);
+      font-style: italic;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .sidebar { display: none; }
+      .main { margin-left: 0; }
+      .content { padding: 20px; }
+      .topbar { padding: 14px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+      </svg>
+    </div>
+    <span class="logo-name">Edu<span>Track</span></span>
+  </div>
+
+  <nav>
+    <button class="nav-link active" onclick="showPanel('home')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+        <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+      </svg>
+      Browse Materials
+    </button>
+    <button class="nav-link" onclick="showPanel('upload')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+      </svg>
+      Upload File
+    </button>
+  </nav>
+
+  <div class="sidebar-footer">
+    &copy; 2026 EduTrack<br>All rights reserved.
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- SITE LOGO BANNER -->
+  <div class="site-header">
+    <div class="site-logo">
+      <div class="site-logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+        </svg>
+      </div>
+      <span class="site-logo-text">Edu<span>Track</span></span>
+    </div>
+    <span class="site-tagline">Your academic resource hub</span>
+  </div>
+
+  <!-- HOME PANEL -->
+  <div id="panel-home" class="panel active">
+    <div class="topbar">
+      <div>
+        <div class="page-title">Course Materials</div>
+        <div class="page-sub">Browse and download academic resources</div>
+      </div>
+      <button class="btn-primary" onclick="showPanel('upload')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        Upload New
+      </button>
+    </div>
+
+    <div class="content">
+      <div class="filter-bar">
+        <span class="filter-label">Filter by course</span>
+        <select class="filter-select" id="course-filter" onchange="filterDocs()">
+          <option value="all">All Courses</option>
+        </select>
+      </div>
+
+      <div class="docs-grid" id="docs-grid"></div>
+    </div>
+  </div>
+
+  <!-- UPLOAD PANEL -->
+  <div id="panel-upload" class="panel">
+    <div class="topbar">
+      <div>
+        <div class="page-title">Upload Document</div>
+        <div class="page-sub">Share materials with students</div>
+      </div>
+    </div>
+    <div class="content">
+      <div class="upload-wrap">
+        <div class="form-card">
+          <div class="form-group">
+            <label class="form-label">Document Title <span class="req">*</span></label>
+            <input type="text" class="form-input" id="doc-title" placeholder="e.g. Introduction to jQuery" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Course Code <span class="req">*</span></label>
+            <input type="text" class="form-input" id="doc-course" placeholder="e.g. IFT302" style="text-transform:uppercase" />
+            <p class="form-hint">Enter the course code in uppercase</p>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Description <span style="font-size:.7rem;letter-spacing:.05em;font-weight:400;color:#64748B;">(optional)</span></label>
+            <textarea class="form-textarea" id="doc-desc" placeholder="Brief description of the material…"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Upload File <span class="req">*</span></label>
+            <div class="dropzone" id="dropzone">
+              <input type="file" id="file-input" accept=".pdf,.doc,.docx,.ppt,.pptx,.zip" onchange="onFileSelect()" />
+              <div class="dropzone-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+              </div>
+              <div class="dropzone-title">Click to upload or drag &amp; drop</div>
+              <div class="dropzone-sub">Supported formats:</div>
+              <div class="file-chips">
+                <span class="file-chip">PDF</span>
+                <span class="file-chip">DOC</span>
+                <span class="file-chip">DOCX</span>
+                <span class="file-chip">PPT</span>
+                <span class="file-chip">PPTX</span>
+                <span class="file-chip">ZIP</span>
+              </div>
+              <div class="selected-file" id="selected-file-name" style="display:none"></div>
+            </div>
+            <p class="form-hint">Maximum file size: 10 MB</p>
+          </div>
+          <div class="form-actions">
+            <button class="btn-back" onclick="showPanel('home')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"/>
+              </svg>
+              Back
+            </button>
+            <button class="btn-primary" onclick="handleUpload()" style="flex:1;justify-content:center;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              Upload Document
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<!-- DELETE MODAL -->
+<div class="modal-overlay" id="delete-modal">
+  <div class="modal">
+    <div class="modal-title">Delete Document</div>
+    <div class="modal-body" id="modal-body">Are you sure?</div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-confirm-delete" onclick="confirmDelete()">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-container" id="toast-container"></div>
+
+<script>
+  // ── State ──────────────────────────────────────────────
+  let docs = JSON.parse(localStorage.getItem('edutrack-docs') || '[]');
+
+  // Seed demo doc if empty
+  if (docs.length === 0) {
+    docs = [{
+      id: Date.now(),
+      title: 'Introduction to jQuery',
+      course: 'IFT302',
+      desc: '',
+      type: 'PDF',
+      size: '2.09 MB',
+      date: 'Jun 19, 2026',
+      url: '#'
+    }];
+    saveDocs();
+  }
+
+  let deleteTarget = null;
+
+  function saveDocs() {
+    localStorage.setItem('edutrack-docs', JSON.stringify(docs));
+  }
+
+  // ── Panels ─────────────────────────────────────────────
+  function showPanel(name) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+    document.getElementById('panel-' + name).classList.add('active');
+    if (name === 'home') {
+      document.querySelectorAll('.nav-link')[0].classList.add('active');
+      renderDocs();
+    } else {
+      document.querySelectorAll('.nav-link')[1].classList.add('active');
+      resetUploadForm();
+    }
+  }
+
+  // ── Render ─────────────────────────────────────────────
+  function renderDocs(filter) {
+    const grid = document.getElementById('docs-grid');
+    const sel  = document.getElementById('course-filter');
+
+    // Rebuild course filter options
+    const courses = [...new Set(docs.map(d => d.course))].sort();
+    const cur = sel.value;
+    sel.innerHTML = '<option value="all">All Courses</option>';
+    courses.forEach(c => {
+      const o = document.createElement('option');
+      o.value = c; o.textContent = c;
+      if (c === cur) o.selected = true;
+      sel.appendChild(o);
+    });
+
+    const active = filter !== undefined ? filter : sel.value;
+    const list = active === 'all' ? docs : docs.filter(d => d.course === active);
+
+    if (list.length === 0) {
+      grid.innerHTML = `
+        <div class="empty-state" style="grid-column:1/-1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+          </svg>
+          <h3>No materials yet</h3>
+          <p>Upload a file to get started.</p>
+        </div>`;
+      return;
+    }
+
+    grid.innerHTML = list.map(d => `
+      <div class="doc-card">
+        <div class="doc-header">
+          <div class="doc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+            </svg>
+          </div>
+          <span class="doc-badge">${escHtml(d.type)}</span>
+        </div>
+        <div class="doc-title">${escHtml(d.title)}</div>
+        <div class="doc-meta">
+          <span class="course-pill">${escHtml(d.course)}</span>
+          <span class="doc-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            ${escHtml(d.date)}
+          </span>
+          <span class="doc-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            ${escHtml(d.size)}
+          </span>
+        </div>
+        <div class="doc-actions">
+          <a href="${d.url}" class="btn-download">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Download
+          </a>
+          <button class="btn-delete" onclick="openDeleteModal(${d.id}, '${escAttr(d.title)}')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/>
+            </svg>
+          </button>
+        </div>
+      </div>`).join('');
+  }
+
+  function filterDocs() {
+    renderDocs(document.getElementById('course-filter').value);
+  }
+
+  // ── Upload ─────────────────────────────────────────────
+  function onFileSelect() {
+    const f = document.getElementById('file-input').files[0];
+    const label = document.getElementById('selected-file-name');
+    if (f) { label.textContent = '✓ ' + f.name; label.style.display = 'block'; }
+  }
+
+  function resetUploadForm() {
+    ['doc-title','doc-course','doc-desc'].forEach(id => { document.getElementById(id).value = ''; });
+    document.getElementById('file-input').value = '';
+    document.getElementById('selected-file-name').style.display = 'none';
+  }
+
+  function handleUpload() {
+    const title  = document.getElementById('doc-title').value.trim();
+    const course = document.getElementById('doc-course').value.trim().toUpperCase();
+    const file   = document.getElementById('file-input').files[0];
+
+    if (!title)  { toast('Please enter a document title.'); return; }
+    if (!course) { toast('Please enter a course code.'); return; }
+    if (!file)   { toast('Please select a file to upload.'); return; }
+
+    const ext  = file.name.split('.').pop().toUpperCase();
+    const size = (file.size / (1024*1024)).toFixed(2) + ' MB';
+    const date = new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+
+    docs.unshift({ id: Date.now(), title, course, desc: '', type: ext, size, date, url: '#' });
+    saveDocs();
+    toast('Document uploaded successfully!');
+    showPanel('home');
+  }
+
+  // ── Delete ─────────────────────────────────────────────
+  function openDeleteModal(id, title) {
+    deleteTarget = id;
+    document.getElementById('modal-body').innerHTML =
+      `Are you sure you want to delete <strong>"${escHtml(title)}"</strong>? This action cannot be undone.`;
+    document.getElementById('delete-modal').classList.add('open');
+  }
+  function closeModal() {
+    document.getElementById('delete-modal').classList.remove('open');
+    deleteTarget = null;
+  }
+  function confirmDelete() {
+    if (!deleteTarget) return;
+    docs = docs.filter(d => d.id !== deleteTarget);
+    saveDocs();
+    closeModal();
+    renderDocs();
+    toast('Document deleted.');
+  }
+
+  // ── Toast ──────────────────────────────────────────────
+  function toast(msg) {
+    const el = document.createElement('div');
+    el.className = 'toast';
+    el.textContent = msg;
+    document.getElementById('toast-container').appendChild(el);
+    setTimeout(() => el.remove(), 3500);
+  }
+
+  // ── Utils ──────────────────────────────────────────────
+  function escHtml(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function escAttr(s) {
+    return String(s).replace(/'/g,"\\'");
+  }
+
+  // ── Drag & drop ────────────────────────────────────────
+  const dz = document.getElementById('dropzone');
+  dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('over'); });
+  dz.addEventListener('dragleave', () => dz.classList.remove('over'));
+  dz.addEventListener('drop', e => {
+    e.preventDefault(); dz.classList.remove('over');
+    const f = e.dataTransfer.files[0];
+    if (f) { document.getElementById('file-input').files; onFileSelect(); }
+  });
+
+  // ── Init ───────────────────────────────────────────────
+  renderDocs();
+</script>
+</body>
+</html>
